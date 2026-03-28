@@ -1,0 +1,10 @@
+# 运行时数据（不提交到仓库）
+pending.jsonl
+stats/citation-log.jsonl
+stats/summary.json
+stats/reports/*.md
+
+# 系统文件
+.DS_Store
+*.swp
+*.swo
