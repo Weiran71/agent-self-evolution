@@ -216,18 +216,21 @@ Agent 捕获的是**细信号**（"用户纠正了技能安装路径应该是 wo
 **pending.jsonl 格式**：
 
 ```jsonl
-{"ts":"2026-03-28T14:30:00+08:00","signal":"correction","brief":"用户可能在纠正（关键词：不对）","source":"hook"}
-{"ts":"2026-03-28T14:30:05+08:00","signal":"correction","brief":"用户纠正：技能路径不是 skills/ 而是 workspace/skills/skills/","source":"agent"}
-{"ts":"2026-03-28T15:10:00+08:00","signal":"preference","brief":"用户说'先看方案再动手'","source":"agent"}
-{"ts":"2026-03-28T16:00:00+08:00","signal":"success","brief":"调研报告用对比表格结构，用户说'牛啊'","source":"hook"}
-{"ts":"2026-03-28T16:00:05+08:00","signal":"success","brief":"调研报告的对比表格+差异总结结构获得好评","source":"agent"}
-{"ts":"2026-03-28T17:00:00+08:00","signal":"tool_failure","brief":"Bash 命令失败: Permission denied","source":"hook"}
+{"ts":"2026-03-28T14:30:00+08:00","signal":"correction","brief":"用户可能在纠正（关键词：不对）","detail":"","source":"hook"}
+{"ts":"2026-03-28T14:30:05+08:00","signal":"correction","brief":"技能路径不是 skills/","detail":"用户纠正：技能安装路径不是 ~/.openclaw/skills/ 而是 ~/.openclaw/workspace/skills/skills/，前者不会被加载","source":"agent"}
+{"ts":"2026-03-28T15:10:00+08:00","signal":"preference","brief":"先看方案再动手","detail":"用户要求做操作前先展示完整方案让用户确认，不要直接动手改","source":"agent"}
+{"ts":"2026-03-28T16:00:00+08:00","signal":"success","brief":"调研报告结构获好评","detail":"","source":"hook"}
+{"ts":"2026-03-28T16:00:05+08:00","signal":"success","brief":"调研报告结构获好评","detail":"调研报告使用对比表格+差异总结的结构，用户评价'牛啊'。该结构便于快速对比多个方案优劣","source":"agent"}
+{"ts":"2026-03-28T17:00:00+08:00","signal":"tool_failure","brief":"Bash 命令 Permission denied","detail":"","source":"hook"}
 ```
 
-注意 `source` 字段区分来源：`hook`（自动）或 `agent`（自觉）。
+字段说明：
+- `source`：区分来源，`hook`（自动）或 `agent`（自觉）
+- `brief`：一句话标题（≤20字），快速扫描用
+- `detail`：详细描述（≤100字），综合时的决策依据。包含：发生了什么 + 为什么错/对。Hook 层 detail 为空（只做粗捕获），由 Agent 层补充
 
 **捕获规则**：
-- 每条信号只记一行，控制在 100 字以内
+- 每条信号一行 JSON，brief ≤20字，detail ≤100字
 - 写入成本极低（追加一行 JSONL），不影响当前对话
 - Hook 层无条件记录（关键词命中就写）
 - Agent 层不确定时**宁可多记**（定时综合时再筛选）
