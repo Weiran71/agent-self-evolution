@@ -214,11 +214,17 @@ self-evolution/
 
 ## 安装
 
-### 1. 复制技能到 OpenClaw workspace
+### 方式 A：从 ClawHub 安装（推荐）
 
 ```bash
-git clone https://github.com/Weiran71/agent-self-evolution.git
-cp -r agent-self-evolution ~/.openclaw/workspace/skills/skills/self-evolution
+clawhub install evo-memory
+```
+
+### 方式 B：从源码安装
+
+```bash
+git clone https://github.com/Weiran71/evo-memory.git
+cp -r evo-memory ~/.openclaw/workspace/skills/skills/self-evolution
 ```
 
 ### 2. 部署 bootstrap hook
